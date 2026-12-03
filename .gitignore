@@ -1,0 +1,15 @@
+# Runtime data written by the containers into the mounted codebase
+src/db/
+src/tmp/
+
+# Django's default SQLite file (unused - all data lives in MongoDB)
+src/rest/mydatabase
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Local environment / editor
+.env
+.vscode/
+.idea/
