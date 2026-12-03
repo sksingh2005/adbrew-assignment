@@ -39,7 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
-    'corsheaders'
+    'corsheaders',
+    'todos',
 ]
 
 MIDDLEWARE = [
@@ -125,9 +126,19 @@ STATIC_URL = '/static/'
 
 
 REST_FRAMEWORK = {
-    # other settings...
     'DEFAULT_AUTHENTICATION_CLASSES': [],
     'DEFAULT_PERMISSION_CLASSES': [],
+    'EXCEPTION_HANDLER': 'todos.exception_handler.api_exception_handler',
+}
+
+
+# MongoDB - the application's data store (see rest/mongo.py).
+# Connection details come from the environment (set in the Dockerfile).
+MONGO = {
+    'HOST': os.environ.get('MONGO_HOST', 'localhost'),
+    'PORT': int(os.environ.get('MONGO_PORT', '27017')),
+    'DB_NAME': os.environ.get('MONGO_DB_NAME', 'test_db'),
+    'SERVER_SELECTION_TIMEOUT_MS': int(os.environ.get('MONGO_SERVER_SELECTION_TIMEOUT_MS', '3000')),
 }
 
 
